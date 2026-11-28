@@ -18,6 +18,7 @@ export default defineConfig({
   },
 
   adapter: netlify({
+    imageCDN: false,
     devFeatures: {
       images: true,
       environmentVariables: false,
