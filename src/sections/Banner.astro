@@ -1,7 +1,39 @@
-<section
-    class="bg-blue-700 mx-auto h-1/8 w-full sm:w-[99%] text-center content-center text-white md:border border-gray-300 sm:rounded-lg"
->
-    <h3 class="capitalize text-xl sm:text-4xl font-semibold">
-        Tu solución completa en un solo sitio.
-    </h3>
+---
+const metrics = [
+    {
+        value: "100%",
+        label: "Fibra óptica real",
+        detail: "Sin cobre, sin cuellos de botella.",
+    },
+    {
+        value: "99%",
+        label: "Disponibilidad",
+        detail: "Diseñada para estar cuando la necesitas.",
+    },
+    {
+        value: "24/7",
+        label: "Soporte técnico",
+        detail: "Ayuda humana, cualquier día del año.",
+    },
+];
+---
+
+<section class="bg-ink py-14 text-white sm:py-18">
+    <div class="container-page">
+        <div class="grid gap-8 sm:grid-cols-3 sm:gap-10">
+            {
+                metrics.map((metric) => (
+                    <div class="border-l-2 border-lime/70 pl-5">
+                        <p class="font-display text-4xl font-bold text-lime sm:text-5xl">
+                            {metric.value}
+                        </p>
+                        <p class="mt-2 text-sm font-semibold uppercase tracking-widest">
+                            {metric.label}
+                        </p>
+                        <p class="mt-1 text-sm text-white/55">{metric.detail}</p>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
 </section>

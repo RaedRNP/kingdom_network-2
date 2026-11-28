@@ -1,65 +1,141 @@
 ---
-let { plan } = Astro.props;
+interface Plan {
+    name: string;
+    speed: string;
+    speedValue?: number;
+    description: string;
+    price: number;
+    features: string[];
+    ctaLink: string;
+    ctaText: string;
+    highlight?: boolean;
+    badge?: string;
+}
+
+interface Props {
+    plan: Plan;
+}
+
+const { plan } = Astro.props;
 ---
 
-<div
-    class={`w-full h-[34rem] max-w-sm p-6 bg-white rounded-lg shadow-sm sm:p-8 flex flex-col relative ${plan.highlight ? "ring-2 ring-[var(--bg-main-green)]" : "border border-gray-200"}`}
+<article
+    class:list={[
+        "group relative flex h-full flex-col rounded-3xl border p-7 transition-all duration-300 hover:-translate-y-1 sm:p-8",
+        plan.highlight
+            ? "border-brand bg-ink text-white shadow-[0_30px_70px_-35px_rgba(37,99,235,0.9)]"
+            : "border-line bg-white shadow-[0_24px_60px_-40px_rgba(6,16,36,0.35)]",
+    ]}
 >
     {
         plan.highlight && (
-            <div class="w-32 h-10 bg-[var(--bg-main-green)] absolute right-0 top-0 rounded-bl-sm rounded-tr-sm justify-center flex items-center">
-                <h3 class="text-black font-semibold">Más Popular</h3>
-            </div>
+            <span
+                class="absolute -top-3 left-8 rounded-full bg-lime px-4 py-1 text-[0.7rem] font-bold uppercase tracking-widest text-ink"
+            >
+                {plan.badge ?? "Destacado"}
+            </span>
         )
     }
-    <h5 class="mb-2 text-2xl font-semibold tracking-tight text-gray-900">
-        {plan.name}
-    </h5>
 
-    <p class="mb-1 text-4xl font-extrabold text-gray-900">
-        {plan.speed}
-    </p>
-    <p class="mb-4 font-normal text-gray-500">Velocidad Simétrica</p>
+    <div class="flex items-start justify-between gap-4">
+        <div>
+            <p
+                class:list={[
+                    "text-xs font-bold uppercase tracking-[0.16em]",
+                    plan.highlight ? "text-cyan-light" : "text-brand",
+                ]}
+            >
+                {plan.name}
+            </p>
+            <h3 class="font-display mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+                {plan.speed}
+            </h3>
+        </div>
+        <span
+            class:list={[
+                "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl",
+                plan.highlight ? "bg-white/10" : "bg-brand/10",
+            ]}
+        >
+            <svg
+                class:list={["h-6 w-6", plan.highlight ? "text-lime" : "text-brand"]}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"></path>
+            </svg>
+        </span>
+    </div>
 
-    <p class="mb-5 font-normal text-gray-500 flex-grow w-72 sm:w-fit">
+    <p
+        class:list={[
+            "mt-4 text-sm leading-relaxed",
+            plan.highlight ? "text-white/65" : "text-muted",
+        ]}
+    >
         {plan.description}
     </p>
 
-    <ul role="list" class="mb-6 space-y-3 text-left text-gray-500">
+    <ul class="mt-7 space-y-3 text-sm">
         {
-            plan.features.map((feature: string) => (
-                <li class="flex items-center space-x-3">
-                    {/* */}
-                    <svg
-                        class="flex-shrink-0 w-5 h-5 text-green-500"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                        xmlns="http://www.w3.org/2000/svg"
+            plan.features.map((feature) => (
+                <li class="flex items-start gap-3">
+                    <span
+                        class:list={[
+                            "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
+                            plan.highlight ? "bg-lime/20 text-lime" : "bg-brand/10 text-brand",
+                        ]}
                     >
-                        <path
-                            fill-rule="evenodd"
-                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                            clip-rule="evenodd"
-                        />
-                    </svg>
-                    <span>{feature}</span>
+                        <svg
+                            class="h-3 w-3"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="m5 13 4 4L19 7"></path>
+                        </svg>
+                    </span>
+                    <span class={plan.highlight ? "text-white/80" : "text-ink/80"}>
+                        {feature}
+                    </span>
                 </li>
             ))
         }
     </ul>
 
-    <div class="flex items-baseline text-gray-900 mb-5">
-        <span class="text-3xl font-semibold">$</span>
-        <span class="text-5xl font-extrabold tracking-tight">
-            {plan.price}
-        </span>
-        <span class="ml-1 text-xl font-normal text-gray-500"> /mes </span>
-    </div>
+    <div class="mt-auto pt-9">
+        <p class="flex items-baseline gap-1">
+            <span class="text-xl font-semibold">$</span>
+            <span class="font-display text-5xl font-bold tracking-tight">
+                {plan.price}
+            </span>
+            <span
+                class:list={[
+                    "text-sm",
+                    plan.highlight ? "text-white/60" : "text-muted",
+                ]}
+            >
+                /mes
+            </span>
+        </p>
 
-    <a
-        href={plan.ctaLink}
-        class="mt-auto text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center w-full transition-colors duration-200"
-    >
-        {plan.ctaText}
-    </a>
-</div>
+        <a
+            href={plan.ctaLink}
+            class:list={[
+                "btn mt-6 w-full",
+                plan.highlight ? "btn-lime" : "btn-primary",
+            ]}
+        >
+            {plan.ctaText}
+        </a>
+    </div>
+</article>

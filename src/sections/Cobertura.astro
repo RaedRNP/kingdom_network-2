@@ -1,0 +1,77 @@
+---
+const tags = [
+    "Instalación domiciliaria",
+    "Respaldo eléctrico",
+    "Soporte 24/7",
+    "Velocidad simétrica",
+];
+---
+
+<section id="cobertura" class="relative isolate overflow-hidden bg-ink-2 py-20 text-white sm:py-28">
+    <div
+        class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand/25 blur-3xl"
+        aria-hidden="true"
+    >
+    </div>
+    <div
+        class="absolute -bottom-40 left-0 h-80 w-80 rounded-full bg-lime/10 blur-3xl"
+        aria-hidden="true"
+    >
+    </div>
+
+    <div
+        class="container-page relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20"
+    >
+        <div>
+            <span class="eyebrow border-cyan-light/30 bg-cyan-light/10 text-cyan-light">
+                Cobertura
+            </span>
+            <h2 class="heading-section mt-5">
+                Fibra activa en Ciudad Ojeda y zonas aledañas
+            </h2>
+            <p class="text-lead mt-5 max-w-xl text-white/65">
+                Dinos dónde vives y te confirmamos si podemos llevarte la
+                conexión que necesitas. Sin letra pequeña, sin sorpresas.
+            </p>
+
+            <ul class="mt-8 flex flex-wrap gap-3" aria-label="Incluido en el servicio">
+                {
+                    tags.map((tag) => (
+                        <li
+                            class="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white/75"
+                        >
+                            {tag}
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+
+        <div class="glass-card p-7 sm:p-9">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-light">
+                Consulta rápida
+            </p>
+            <p class="font-display mt-4 text-3xl font-bold leading-tight sm:text-4xl">
+                ¿Llegamos a tu dirección?
+            </p>
+            <p class="mt-3 text-sm text-white/60">
+                Escríbenos por WhatsApp o llámanos. Te respondemos con la
+                disponibilidad y el plan ideal para ti.
+            </p>
+
+            <div class="mt-8 flex flex-col gap-3">
+                <a
+                    href="https://wa.me/584246057955"
+                    class="btn btn-lime w-full"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Abrir WhatsApp
+                </a>
+                <a href="tel:+584246057955" class="btn btn-outline w-full">
+                    Llamar ahora
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

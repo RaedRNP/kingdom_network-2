@@ -1,41 +1,49 @@
 <script lang="ts">
-    let monto: number = $props();
+    let { monto }: { monto: number } = $props();
 
-    let tasaDolar = $state(0);
+    let tasaDolar = $state<number | null>(null);
     let loading = $state(true);
     let error = $state("");
+
+    let total = $derived(
+        tasaDolar === null ? null : tasaDolar * (monto ?? 0),
+    );
 
     const formattedAmount = (amount: number) => amount.toFixed(2);
 
     $effect(() => {
-        const fetchData = async () => {
+        const controller = new AbortController();
+
+        async function loadExchangeRate() {
             try {
-                const response = await fetch("/data/exchangeRate.json");
+                const response = await fetch("/data/exchangeRate.json", {
+                    signal: controller.signal,
+                });
                 if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
+                    throw new Error(`HTTP error: ${response.status}`);
                 }
                 const data = await response.json();
-                tasaDolar = data.tasa; // Update the reactive variable
-            } catch (e) {
-                console.error("Failed to fetch exchange rate:", e);
-                error = "Could not load exchange rate."; // Update the reactive variable
+                tasaDolar = data.tasa;
+            } catch (err) {
+                if (err instanceof Error && err.name !== "AbortError") {
+                    error = "Tasa no disponible.";
+                }
             } finally {
-                loading = false; // Update the reactive variable
+                loading = false;
             }
-        };
+        }
 
-        fetchData();
+        loadExchangeRate();
+        return () => controller.abort();
     });
 </script>
 
 {#if loading}
-    <p>Cargando total...</p>
+    <span class="text-sm text-muted">Calculando...</span>
 {:else if error}
-    <p style="color: red;">{error}</p>
-{:else if tasaDolar !== null}
-    <span class="font-bold">
-        {formattedAmount(tasaDolar * monto.monto)} Bs
-    </span>
+    <span class="text-sm font-medium text-red-700">{error}</span>
+{:else if total !== null}
+    <span class="font-bold text-brand">{formattedAmount(total)} Bs</span>
 {:else}
-    <p>Cambio no disponible.</p>
+    <span class="text-sm text-muted">Cambio no disponible.</span>
 {/if}

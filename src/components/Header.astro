@@ -1,87 +1,140 @@
 ---
 import { Image } from "astro:assets";
-import Logo from "../assets/logo-png.png";
+import Logo from "../assets/LOGO_BLANCO.png";
+
+const path = Astro.url.pathname;
+
+const links = [
+    { href: "/", label: "Inicio" },
+    { href: "/planes", label: "Planes" },
+    { href: "/#cobertura", label: "Cobertura" },
+    { href: "/contacto", label: "Contacto" },
+];
+
+const isActive = (href: string) =>
+    href.includes("#")
+        ? false
+        : href === "/"
+          ? path === "/"
+          : path.startsWith(href);
 ---
 
-<nav class="bg-white fixed w-full z-20 top-0 start-0 border-b border-gray-200">
-    <div
-        class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4"
-    >
-        <a href="/" class="flex items-center space-x-3 rtl:space-x-reverse">
+<header class="sticky top-0 z-50 border-b border-white/10 bg-ink/90 backdrop-blur-xl">
+    <div class="container-page flex h-16 items-center justify-between gap-4 sm:h-20">
+        <a
+            href="/"
+            class="flex shrink-0 items-center"
+            aria-label="Ir al inicio"
+        >
             <Image
                 src={Logo}
-                alt="Logo Kingdom Network"
-                class="sm:h-20 h-14 w-auto"
+                alt="Kingdom Network"
+                class="h-11 w-auto sm:h-14"
                 loading="eager"
             />
         </a>
-        <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
-            <button
-                type="button"
-                class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-base px-4 py-2 text-center cursor-pointer"
-                onclick="window.location.href='/portal-pago'"
-                >Portal de Pago</button
-            >
-            <button
-                data-collapse-toggle="navbar-sticky"
-                type="button"
-                class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200"
-                aria-controls="navbar-sticky"
-                aria-expanded="false"
-            >
-                <span class="sr-only">Open main menu</span>
-                <svg
-                    class="w-5 h-5"
-                    aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 17 14"
+
+        <nav
+            class="hidden items-center gap-1 lg:flex"
+            aria-label="Navegación principal"
+        >
+            {links.map((link) => (
+                <a
+                    href={link.href}
+                    class:list={[
+                        "nav-link",
+                        isActive(link.href) && "nav-link-active",
+                    ]}
+                    aria-current={isActive(link.href) ? "page" : undefined}
                 >
-                    <path
-                        stroke="currentColor"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M1 1h15M1 7h15M1 13h15"></path>
+                    {link.label}
+                </a>
+            ))}
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <a
+                href="https://clientes.portalinternet.io/accounts/login/?empresa=kingdom-network"
+                class="btn btn-outline btn-sm hidden sm:inline-flex"
+            >
+                Portal del cliente
+            </a>
+            <a
+                href="https://clientes.portalinternet.io/solicitar-instalacion/kingdom-network/"
+                class="btn btn-primary btn-sm hidden sm:inline-flex"
+            >
+                Contratar
+            </a>
+            <button
+                id="menu-toggle"
+                type="button"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 lg:hidden"
+                aria-controls="mobile-menu"
+                aria-expanded="false"
+                aria-label="Abrir menú"
+            >
+                <svg
+                    class="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                >
+                    <path d="M4 7h16M4 12h16M4 17h16"></path>
                 </svg>
             </button>
         </div>
-        <div
-            class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1"
-            id="navbar-sticky"
-        >
-            <ul
-                class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-white"
-            >
-                <li>
-                    <a
-                        href="/"
-                        class="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0"
-                        aria-current="page">Inicio</a
-                    >
-                </li>
-                <li>
-                    <a
-                        href="/planes"
-                        class="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0"
-                        >Planes</a
-                    >
-                </li>
-                <li>
-                    <a
-                        href="/tienda"
-                        class="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0"
-                        >Tienda</a
-                    >
-                </li>
-                <li>
-                    <a
-                        href="/contacto"
-                        class="block py-2 px-3 text-gray-900 rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0"
-                        >Contacto</a
-                    >
-                </li>
-            </ul>
-        </div>
     </div>
-</nav>
+
+    <div
+        id="mobile-menu"
+        class="hidden border-t border-white/10 bg-ink px-4 pb-5 pt-3 lg:hidden"
+    >
+        <nav class="flex flex-col gap-1" aria-label="Navegación móvil">
+            {links.map((link) => (
+                <a
+                    href={link.href}
+                    class:list={[
+                        "nav-link",
+                        isActive(link.href) && "nav-link-active",
+                    ]}
+                >
+                    {link.label}
+                </a>
+            ))}
+            <a href="/portal-pago" class="btn btn-outline mt-3 sm:hidden">
+                Portal de pago
+            </a>
+            <a href="/contacto" class="btn btn-primary mt-2 sm:hidden">
+                Contratar ahora
+            </a>
+        </nav>
+    </div>
+</header>
+
+<script>
+    const toggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+
+    if (toggle && menu) {
+        toggle.addEventListener("click", () => {
+            const expanded = toggle.getAttribute("aria-expanded") === "true";
+            toggle.setAttribute("aria-expanded", String(!expanded));
+            toggle.setAttribute(
+                "aria-label",
+                expanded ? "Abrir menú" : "Cerrar menú",
+            );
+            menu.classList.toggle("hidden", expanded);
+        });
+
+        menu.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                toggle.setAttribute("aria-expanded", "false");
+                toggle.setAttribute("aria-label", "Abrir menú");
+                menu.classList.add("hidden");
+            });
+        });
+    }
+</script>

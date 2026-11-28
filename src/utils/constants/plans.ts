@@ -1,47 +1,34 @@
 export const plans = [
   {
-    name: "Plan Básico Fibra",
-    speed: "100 Mbps",
+    name: "Plan PLATA",
+    speed: "Hasta 500 Mbps",
+    speedValue: 500,
     description:
-      "Ideal para navegación básica, redes sociales y correo electrónico.",
-    price: 15,
+      "Para hogares con varios dispositivos, streaming en HD y juegos en línea sin interrupciones.",
+    price: 20,
     features: [
       "Velocidad simétrica",
       "Instalación estándar incluida",
       "Soporte 24/7",
     ],
-    ctaLink: "/contacto?plan=basico",
+    ctaLink: "https://wa.me/584127297282?text=¡Hola!%20Me%20gustaría%20instalar%20con%20el%20plan%20Plata.",
     ctaText: "Contratar Ahora",
   },
   {
-    name: "Plan Avanzado Fibra",
-    speed: "500 Mbps",
+    name: "Plan ORO",
+    speed: "Hasta 1000 Mbps",
+    speedValue: 1000,
     description:
-      "Perfecto para streaming HD, juegos en línea y múltiples dispositivos.",
-    price: 20,
+      "Máxima velocidad para teletrabajo, streaming 4K y todos tus dispositivos a la vez.",
+    price: 25,
     features: [
       "Velocidad simétrica",
       "Instalación prioritaria",
       "Soporte 24/7",
-      "IP Pública (opcional)",
     ],
-    ctaLink: "/contact?plan=avanzado",
+    ctaLink: "https://wa.me/584127297282?text=¡Hola!%20Me%20gustaría%20instalar%20con%20el%20plan%20Oro.",
     ctaText: "Contratar Ahora",
-    highlight: true, // Para destacar este plan
-  },
-  {
-    name: "Plan Premium Fibra",
-    speed: "1000 Mbps",
-    description:
-      "Máxima velocidad para hogares conectados, teletrabajo y streaming 4K.",
-    price: 25,
-    features: [
-      "Velocidad simétrica",
-      "Instalación prioritaria VIP",
-      "Soporte Premium 24/7",
-      "IP Pública fija incluida",
-    ],
-    ctaLink: "/contact?plan=premium",
-    ctaText: "Contratar Ahora",
+    highlight: true,
+    badge: "Más velocidad",
   },
 ];

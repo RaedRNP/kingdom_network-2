@@ -18,8 +18,7 @@ export const server = {
       };
       try {
         const responseData = await getUser(FormCI.data.cedula);
-        console.log(responseData);
-        if (responseData.status === 404) {
+        if (responseData instanceof Response) {
           throw "Usuario no encontrado";
         }
         return responseData;
@@ -32,8 +31,8 @@ export const server = {
     handler: async (id: string | number) => {
       try {
         const responseData = await getUserByIdService(id);
-        if (responseData.status === 404) {
-          throw "Usuario no encontrado Err: actions";
+        if ("error" in responseData) {
+          throw responseData.error;
         }
         return responseData;
       } catch (e) {

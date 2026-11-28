@@ -1,17 +1,19 @@
 @import "tailwindcss";
-@import "flowbite/src/themes/default";
-@plugin "flowbite/plugin";
-@source "../../node_modules/flowbite";
 
 @theme {
-    --bg-main-dark-blue: #060494;
-    --bg-main-green: #c3fb14;
+    --color-ink: #061024;
+    --color-ink-2: #0d1b36;
+    --color-brand: #2563eb;
+    --color-brand-2: #3b82f6;
+    --color-cyan-light: #22d3ee;
+    --color-lime: #c3fb14;
+    --color-muted: #5f6b7f;
+    --color-surface: #f5f7fb;
+    --color-line: #e2e8f0;
 
-    --color-gray-special: #4c4c4b;
-
-    --text-own-blue: #0404fa;
-    --text-own-black: #040406;
-    --text-own-gray: #dad2cd;
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "tt-travels", "Ethnocentric", ui-sans-serif, system-ui,
+        sans-serif;
 }
 
 @font-face {
@@ -19,6 +21,7 @@
     src: url("/fonts/ethnocentric_rg.woff2") format("woff2");
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
 }
 
 @font-face {
@@ -26,4 +29,132 @@
     src: url("/fonts/tt-travels-regular.woff2") format("woff2");
     font-weight: bold;
     font-style: normal;
+    font-display: swap;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+    }
+
+    body {
+        @apply bg-surface text-ink font-sans antialiased;
+        min-height: 100vh;
+    }
+
+    img,
+    svg,
+    iframe {
+        max-width: 100%;
+    }
+
+    ::selection {
+        background: #c3fb14;
+        color: #061024;
+    }
+
+    :focus-visible {
+        outline: 3px solid #22d3ee;
+        outline-offset: 3px;
+    }
+}
+
+@layer components {
+    .container-page {
+        width: min(100% - 2rem, 80rem);
+        margin-inline: auto;
+    }
+
+    @media (min-width: 640px) {
+        .container-page {
+            width: min(100% - 4rem, 80rem);
+        }
+    }
+
+    .section {
+        @apply py-18 sm:py-26;
+    }
+
+    .eyebrow {
+        @apply inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/10 px-4 py-2 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-brand;
+    }
+
+    .heading-section {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+    }
+
+    .text-lead {
+        @apply text-base leading-relaxed text-muted sm:text-lg;
+    }
+
+    .btn {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200;
+    }
+
+    .btn-sm {
+        @apply min-h-10 px-4 py-2 text-xs;
+    }
+
+    .btn-primary {
+        @apply bg-brand text-white;
+        box-shadow: 0 16px 36px -16px rgba(37, 99, 235, 0.9);
+    }
+
+    .btn-primary:hover {
+        @apply -translate-y-0.5 bg-brand-2;
+    }
+
+    .btn-outline {
+        @apply border border-white/25 bg-white/5 text-white;
+    }
+
+    .btn-outline:hover {
+        @apply -translate-y-0.5 border-white/60 bg-white/10;
+    }
+
+    .btn-dark {
+        @apply bg-ink text-white;
+    }
+
+    .btn-dark:hover {
+        @apply -translate-y-0.5 bg-ink-2;
+    }
+
+    .btn-lime {
+        @apply bg-lime text-ink;
+    }
+
+    .btn-lime:hover {
+        @apply -translate-y-0.5 bg-white;
+    }
+
+    .nav-link {
+        @apply rounded-full px-4 py-2 text-sm font-medium text-white/70 transition-colors duration-200 hover:bg-white/10 hover:text-white;
+    }
+
+    .nav-link-active {
+        @apply bg-white/10 text-white;
+    }
+
+    .surface-card {
+        @apply rounded-3xl border border-line bg-white;
+        box-shadow: 0 24px 60px -40px rgba(6, 16, 36, 0.35);
+    }
+
+    .glass-card {
+        @apply rounded-3xl border border-white/15 bg-white/10 backdrop-blur-xl;
+    }
+
+    .skip-link {
+        @apply fixed left-4 top-4 z-[100] -translate-y-20 rounded-full bg-lime px-4 py-2 text-sm font-bold text-ink transition-transform;
+    }
+
+    .skip-link:focus {
+        @apply translate-y-0;
+    }
 }

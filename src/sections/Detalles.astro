@@ -5,30 +5,35 @@ import Battery from "../assets/battery-vertical-charging.svg";
 import Affiliate from "../assets/affiliate.svg";
 ---
 
-<section
-    class="h-auto flex flex-col justify-around items-center md:border border-gray-300 md:m-2 rounded-lg py-12 gap-5 bg-white"
->
-    <h2
-        class="text-xl sm:text-4xl text-center font-semibold sm:w-2/3 py-6 sm:py-4"
-    >
-        Conéctate sin preocupaciones: nuestra infraestructura de vanguardia
-        garantiza un servicio de internet confiable.
-    </h2>
-    <div class="flex flex-col sm:flex-row justify-around items-center w-full">
-        <CardDetalles
-            title="Olvida las Caídas"
-            description="Te ofrecemos más del 99% de disponibilidad en nuestro servicio."
-            image={WiFi}
-        />
-        <CardDetalles
-            title="A Prueba de Apagones"
-            description="Nuestro Servicio Sigue Activo Gracias al Respaldo Eléctrico."
-            image={Battery}
-        />
-        <CardDetalles
-            title="Confía en los Expertos"
-            description="Asistencia profesional para tu servicio de fibra. Estamos para ti 24/7."
-            image={Affiliate}
-        />
+<section class="section bg-surface">
+    <div class="container-page">
+        <div class="mx-auto max-w-2xl text-center">
+            <span class="eyebrow">Por qué Kingdom Network</span>
+            <h2 class="heading-section mt-5">
+                Una red pensada para que nada te detenga
+            </h2>
+            <p class="text-lead mt-5">
+                Infraestructura moderna, respaldo eléctrico y acompañamiento
+                constante. Así se siente una conexión que sí cumple.
+            </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+            <CardDetalles
+                title="Olvida las caídas"
+                description="Más del 99% de disponibilidad para que tu día siga sin interrupciones."
+                image={WiFi}
+            />
+            <CardDetalles
+                title="A prueba de apagones"
+                description="Respaldo eléctrico para mantener tu servicio activo cuando más lo necesitas."
+                image={Battery}
+            />
+            <CardDetalles
+                title="Expertos a tu lado"
+                description="Asistencia profesional 24/7 para tu conexión de fibra óptica."
+                image={Affiliate}
+            />
+        </div>
     </div>
 </section>

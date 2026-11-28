@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import CasilleroPago from "../../components/portal-pago/casillero-pago.astro";
 import { actions } from "astro:actions";
 import DebtExchange from "../../components/portal-pago/DebtExchange.svelte";
+
 const { id } = Astro.params;
 
 interface Factura {
@@ -13,73 +14,80 @@ interface Factura {
 }
 
 if (!id) {
-    return {
-        status: 404,
-        body: "ID not found",
-    };
+    return Astro.redirect("/portal-pago");
 }
 
 const { data, error } = await Astro.callAction(actions.getUserById, id);
 
-if (!data) {
+if (error || !data || data.saldo <= 0) {
+    if (error) console.error(error);
     return Astro.redirect("/portal-pago");
 }
-if (error) {
-    console.error(error);
-    return Astro.redirect("/portal-pago");
-}
-if (data.saldo <= 0) {
-    return Astro.redirect("/portal-pago");
-}
+
+const facturas: Factura[] = Array.isArray(data.facturas) ? data.facturas : [];
 ---
 
-<Layout>
-    <main
-        class="mt-22 sm:mt-28 min-h-dvh sm:min-h-4/5 h-fit w-full sm:p-6 grid grid-cols-1 md:grid-cols-2 md:gap-6"
-    >
-        <section class="h-full p-12 flex flex-col justify-between">
-            <div>
-                <h3 class="text-center text-xl sm:text-2xl font-semibold mb-2">
-                    Datos de Facturación
-                </h3>
-                <p class="text-center font-bold">{data.nombre}</p>
+<Layout
+    title="Detalle de factura | Kingdom Network"
+    description="Consulta el detalle de tus facturas y saldo en el portal de pago de Kingdom Network."
+>
+    <main class="pt-24 sm:pt-32">
+        <section class="container-page pb-20">
+            <div class="mx-auto max-w-2xl text-center">
+                <span class="eyebrow">Factura pendiente</span>
+                <h1 class="heading-section mt-5">
+                    Resuelve tu saldo y sigue conectado
+                </h1>
+                <p class="text-lead mt-5">
+                    Revisa el detalle de tus facturas y elige cómo quieres
+                    cancelar.
+                </p>
             </div>
 
-            <fieldset>
-                <legend class="sr-only">Checkbox variants</legend>
+            <div class="mt-12 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+                <article class="surface-card p-7 sm:p-9">
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand">
+                        Datos de facturación
+                    </p>
+                    <h2 class="font-display mt-4 text-3xl font-bold">
+                        {data.nombre}
+                    </h2>
 
-                {
-                    data.facturas.map((factura: Factura) => {
-                        return (
-                            <div class="flex items-center mb-4">
-                                <div class="ms-2 text-sm">
-                                    <label
-                                        for="helper-checkbox"
-                                        class="font-medium text-gray-900"
-                                    >
+                    <fieldset class="mt-8 space-y-4">
+                        <legend class="sr-only">Facturas pendientes</legend>
+                        {
+                            facturas.map((factura) => (
+                                <div class="rounded-2xl border border-line bg-surface p-5">
+                                    <div class="flex items-center justify-between gap-4">
+                                        <label class="text-sm font-semibold text-ink" for={`factura-${factura.id}`}>
+                                            Factura #{factura.id}
+                                        </label>
                                         <DebtExchange
                                             monto={factura.total}
                                             client:load
                                         />
-                                    </label>
-                                    <p class="text-xs font-normal text-gray-500">
-                                        REF: {factura.total}
-                                    </p>
-                                    <p class="text-xs font-normal text-gray-500">
-                                        Fecha de emision:{" "}
-                                        {factura.fecha_emision}
+                                    </div>
+                                    <p class="mt-2 text-xs text-muted">
+                                        Emitida: {factura.fecha_emision} · Vence:{" "}
+                                        {factura.fecha_vencimiento}
                                     </p>
                                 </div>
-                            </div>
-                        );
-                    })
-                }
-            </fieldset>
+                            ))
+                        }
+                    </fieldset>
 
-            <h5 class="font-semibold">
-                Total: <DebtExchange monto={data.saldo} client:load /> Bs
-            </h5>
+                    <p class="mt-8 flex items-center justify-between border-t border-line pt-6 text-base font-semibold">
+                        <span>Total a pagar</span>
+                        <span>
+                            <DebtExchange monto={data.saldo} client:load /> Bs
+                        </span>
+                    </p>
+                </article>
+
+                <div class="surface-card overflow-hidden p-4 sm:p-6">
+                    <CasilleroPago />
+                </div>
+            </div>
         </section>
-        <CasilleroPago />
     </main>
 </Layout>

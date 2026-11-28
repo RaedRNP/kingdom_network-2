@@ -3,10 +3,24 @@ import Layout from "../../layouts/Layout.astro";
 import FormFetch from "../../components/FormFetch.svelte";
 ---
 
-<Layout>
-    <section
-        class="mt-20 sm:mt-28 h-4/5 w-full sm:p-6 flex flex-col justify-center items-center relative"
-    >
-        <FormFetch client:load />
-    </section>
+<Layout
+    title="Portal de pago | Kingdom Network"
+    description="Consulta tus facturas y saldos de Kingdom Network de forma rápida y segura."
+>
+    <main class="pt-24 sm:pt-32">
+        <section class="container-page text-center">
+            <span class="eyebrow">Portal de pago</span>
+            <h1 class="heading-section mx-auto mt-5 max-w-3xl">
+                Tus facturas, en segundos
+            </h1>
+            <p class="text-lead mx-auto mt-5 max-w-2xl">
+                Ingresa tu cédula o RIF para conocer tu saldo y mantener tu
+                conexión al día.
+            </p>
+        </section>
+
+        <section class="container-page mt-12 flex justify-center pb-20">
+            <FormFetch client:load />
+        </section>
+    </main>
 </Layout>

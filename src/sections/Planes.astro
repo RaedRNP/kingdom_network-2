@@ -3,23 +3,25 @@ import Card from "../components/CardPlans.astro";
 import { plans } from "../utils/constants/plans";
 ---
 
-<section
-    class="min-h-screen h-auto flex flex-col justify-around items-center md:border border-gray-300 md:m-2 rounded-lg py-12 bg-white"
->
-    <h2
-        class="text-xl sm:text-4xl text-center font-semibold sm:w-2/3 py-6 sm:py-0 px-8"
-    >
-        Tu conexión ideal te espera: explora nuestros planes hechos a tu medida.
-    </h2>
-    <p class="sm:w-2/3 text-center text-base sm:text-xl pb-8 px-8">
-        Contamos con planes que se ajustan a tus necesidades.
-    </p>
-    <div
-        class="w-full min-h-fit h-auto flex flex-row items-center justify-evenly gap-8 overflow-x-auto overscroll-contain p-4"
-    >
-        <Card plan={plans[0]} />
-        <Card plan={plans[1]} />
-        <Card plan={plans[2]} />
+<section id="planes" class="section relative bg-white">
+    <div class="container-page">
+        <div class="mx-auto max-w-2xl text-center">
+            <span class="eyebrow">Planes de fibra</span>
+            <h2 class="heading-section mt-5">
+                La velocidad exacta para tu forma de vivir en línea
+            </h2>
+            <p class="text-lead mt-5">
+                Dos planes con fibra óptica real, velocidad simétrica y la
+                estabilidad que necesitas para trabajar, estudiar y disfrutar.
+            </p>
+        </div>
+
+        <div class="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2">
+            {plans.map((plan) => <Card plan={plan} />)}
+        </div>
+
+        <p class="mt-8 text-center text-xs text-muted">
+            Precios en dólares estadounidenses. Sujeto a términos y condiciones.
+        </p>
     </div>
-    <p class="mt-2 text-sm">Sujeto a términos y condiciones.</p>
 </section>

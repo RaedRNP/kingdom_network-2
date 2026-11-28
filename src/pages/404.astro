@@ -4,14 +4,17 @@ import Layout from "../layouts/Layout.astro";
 import Error from "../assets/face-id-error.svg";
 ---
 
-<Layout>
-    <section
-        class="h-full w-full p-6 sm:p-10 flex flex-col justify-center items-center text-center"
-    >
-        <h2 class="text-5xl font-extrabold">404</h2>
-        <h3 class="my-4 text-lg">
-            Lo sentimos, esta página no está disponible.
-        </h3>
-        <Error class="mt-2 w-24 h-24" />
-    </section>
+<Layout title="Página no encontrada | Kingdom Network">
+    <main class="pt-24 sm:pt-32">
+        <section class="container-page flex min-h-[60vh] flex-col items-center justify-center pb-20 text-center">
+            <Error class="h-24 w-24" />
+            <p class="font-display mt-8 text-6xl font-bold text-brand">404</p>
+            <h1 class="heading-section mt-4">Esta página se quedó sin señal</h1>
+            <p class="text-lead mt-4 max-w-lg">
+                La ruta que buscas no existe o cambió de lugar. Volvamos al
+                inicio para seguir conectados.
+            </p>
+            <a href="/" class="btn btn-dark mt-9">Volver al inicio</a>
+        </section>
+    </main>
 </Layout>

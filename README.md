@@ -10,7 +10,7 @@ To get a local copy up and running, follow these steps.
 
 ### Prerequisites
 
-Make sure you have [Node.js](https://nodejs.org/) and [npm](https://www.npmjs.com/) or [pnpm](https://pnpm.io/) installed on your machine.
+Make sure you have [Bun](https://bun.sh/) 1.4.5 or later installed on your machine.
 
 ### Installation
 
@@ -24,7 +24,7 @@ Make sure you have [Node.js](https://nodejs.org/) and [npm](https://www.npmjs.co
    ```
 3. Install dependencies
    ```sh
-   npm install # or pnpm install or yarn install
+   bun install
    ```
 
 ### Development
@@ -32,7 +32,7 @@ Make sure you have [Node.js](https://nodejs.org/) and [npm](https://www.npmjs.co
 To start the development server:
 
 ```sh
-npm run dev # or pnpm run dev or yarn dev
+bun run dev
 ```
 
 Open your browser and navigate to `http://localhost:4321`.
@@ -42,7 +42,7 @@ Open your browser and navigate to `http://localhost:4321`.
 To build the project for production:
 
 ```sh
-npm run build # or pnpm run build or yarn build
+bun run build
 ```
 
 This will generate optimized production-ready files in the `dist` directory.
